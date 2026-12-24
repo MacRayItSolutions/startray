@@ -1,7 +1,7 @@
 // flags.js - flags as drawing instructions.
 // Basic idea: the colour areas cover the whole selected surface (entire car or bonnet only),
 // coats of arms and symbols stay undistorted and sit on the bonnet ("focus").
-// Emblems: assets/emblems.webp, derived from flag-icons (MIT, (c) 2013 Panayiotis Lipiridis), see THIRD_PARTY.md
+// Emblems: assets/emblems.webp, derived from flag-icons (MIT, (c) 2013 Panayiotis Lipiridis), see docs/THIRD_PARTY.md
 (function (root) {
   "use strict";
   // emblem in the sprite: [x, y, width, height, centreX, centreY, height relative to the flag]

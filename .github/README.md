@@ -4,9 +4,9 @@
 
 > **Only fits Audi cars with MIB2 High.** Other brands, MIB1, MIB2 Standard and MIB3 are not supported.
 
-🇩🇪 [Diese Seite auf Deutsch](docs/README.de.md)
+🇩🇪 [Diese Seite auf Deutsch](../source/docs/README.de.md)
 
-![StartRay](docs/screenshot.jpg)
+![StartRay](../source/docs/screenshot.jpg)
 
 ## Get started
 
@@ -72,7 +72,7 @@ StartRay is free and has no ads. If you like it, **[buy me a coffee](https://buy
 
 ## Rights
 
-© 2026 MacRayItSolutions. You may use StartRay privately for free and show your finished animations and videos. Passing on copies of StartRay, publishing modified versions or selling it is only allowed with permission. Third-party parts are covered by their own licences, see [THIRD_PARTY.md](THIRD_PARTY.md).
+© 2026 MacRayItSolutions. You may use StartRay privately for free and show your finished animations and videos. Passing on copies of StartRay, publishing modified versions or selling it is only allowed with permission. Third-party parts are covered by their own licences, see [THIRD_PARTY.md](../source/docs/THIRD_PARTY.md).
 
 > **Copying StartRay to make money with it?** Not allowed, and you're not a good person if you do. 😄
 

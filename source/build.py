@@ -17,5 +17,5 @@ h=re.sub(r'<link rel="stylesheet"[^>]*>',lambda m:"<style>"+css+"</style>",h); h
 h=re.sub(r'<script src="([^"?]+)\?v=[^"]*"></script>',lambda m:"<script>"+js(open(N+m[1],encoding="utf-8").read())+"</script>",h)
 vor="<script>window.STARTRAY_FILE=true;window.STARTRAY_COMPAT="+js(open(N+"compat.json",encoding="utf-8").read())+";window.STARTRAY_ASSETS="+json.dumps(A)+";</script>"
 i=h.index("<script>"); h=h[:i]+vor+h[i:]
-lz=(open(R+"THIRD_PARTY.md",encoding="utf-8").read()+"\n"+open(N+"fonts/OFL.txt",encoding="utf-8").read()).replace("--","- -"); h=h.replace("<head>","<head>\n<!-- StartRay (c) MacRayItSolutions\n\n"+lz+"\n-->",1)
+lz=(open(N+"docs/THIRD_PARTY.md",encoding="utf-8").read()+"\n"+open(N+"fonts/OFL.txt",encoding="utf-8").read()).replace("--","- -"); h=h.replace("<head>","<head>\n<!-- StartRay (c) MacRayItSolutions\n\n"+lz+"\n-->",1)
 open(R+"StartRay.html","w",encoding="utf-8").write(h); print(len(h)//1024,"KB","left over:",re.findall(r'(?:src|href)="(?!data:|#|https)[^"]+"',h[:h.index("STARTRAY_FILE=true")])[:5])
