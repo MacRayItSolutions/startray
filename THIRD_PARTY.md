@@ -3,7 +3,7 @@
 | Part | Where | Licence |
 | --- | --- | --- |
 | MIB2 Toolbox, (c) 2019 Chillout | Signed header of `metainfo2.txt` and structure of the installation script in `source/installer_data.js` | MIT. The licence text is included in every generated SD package as `LICENSE-mib2-toolbox.txt` and must stay there. |
-| [flag-icons](https://github.com/lipis/flag-icons), (c) 2013 Panayiotis Lipiridis | Coats of arms and symbols in `source/assets/emblems.webp` and `source/assets/eagle_wide.webp` | MIT, text below |
+| [flag-icons](https://github.com/lipis/flag-icons), (c) 2013 Panayiotis Lipiridis | Coats of arms and symbols in `source/assets/emblems.webp` and `source/assets/eagle_wide.webp`, outline of Kosovo in `source/flags.js` | MIT, text below |
 | [Saira](https://github.com/Omnibus-Type/Saira), (c) The Saira Project Authors | `source/fonts/` | SIL Open Font License 1.1, see `source/fonts/OFL.txt` |
 
 The sequence of steps in the installation script in `source/installer_data.js` was also inspired by [mib-cluster-map](https://github.com/MacsInSpace/mib-cluster-map) (GPL-3.0). A line-by-line comparison found no copied code, only a few commonly used commands.

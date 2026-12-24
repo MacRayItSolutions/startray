@@ -75,4 +75,6 @@ StartRay ist kostenlos und ohne Werbung. Wenn es dir gefällt: **[Spendier mir e
 
 © 2026 MacRayItSolutions. Du darfst StartRay kostenlos privat nutzen und deine fertigen Animationen und Videos zeigen. Kopien von StartRay weitergeben, verändert veröffentlichen oder verkaufen darfst du nur mit Erlaubnis. Für fremde Bestandteile gelten deren Lizenzen, siehe [THIRD_PARTY.md](../THIRD_PARTY.md).
 
+> **StartRay kopieren und damit Geld verdienen?** Nicht erlaubt, und ein guter Mensch bist du dann auch nicht. 😄
+
 StartRay ist kein Produkt der AUDI AG und nicht mit ihr verbunden.

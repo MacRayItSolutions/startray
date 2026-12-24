@@ -26,11 +26,17 @@
       poly(g, R, [[cx, cy], [ex, ey], [ex + nx * a, ey + ny * a], [cx + nx * a, cy + ny * a]]); }
     rect(g, "#fff", cx - s / 6, 0, s / 3, h); rect(g, "#fff", 0, cy - s / 6, w, s / 3); rect(g, R, cx - s / 10, 0, s / 5, h); rect(g, R, 0, cy - s / 10, w, s / 5); g.restore();
   }
+  // Kosovo on the car: the map lies across the bonnet and the six stars follow its rear edge. Outline derived from flag-icons, 1000 x 1000
+  const KOSOVO = new Path2D("M465 0l-19 3 2 15-38-6-3 10-21 18-46 0-4 5 13 10-4 13 29 11-1 13 12 7 8 18-4 13-19 6 2 6 8 3-4 10 6 9-17 8-4 12-12 3-9-7-7 1-11 12-9 22-13-8-16 15 0 9-7 8 7 2 7 17 17 9-2 5-9 1-4 7-17 2-24 24-22-10-21 9-13-2-13 12-11-5-17 8-13 18-9 2 3 12-7-3-4 14-28 1-46-20-42 22-4 7 5 5-1 10-9 2 15 23 27 2 34 18-20 25 7 29-5 17 11 16 38 19 9 22 7 8-3 7 16 14 4 12-11 12 19 14 2 18-6 5 5 6 1 10 8 3 18-2 8 6 17-9 9 8-1 5 23 7 5 10 26 8 11 9 29 36 10 36 14 26-5 11 4 8-6 10 21 28 9 37 8 12-4 25-23 15 10 30 15 16 20-16 10 3 4 9 29-14 2-9 26-22-17-16 6-11-10-18 0-29 9-12-4-7 19-22 21-1 10-10 21 2 15-14 3-8 14-7 14 0 31-11 20-20 23-17 7-1 28 8 6 17 20 29-2 13 6 12 26 1 13-6 4-8 5 9 7-5-14-24 11-12-1-7 10-13 0-11 7-1 21-29 12-1 20 13 2-9-7-9 7-10-3-4 13 2 4-8 20 6 11 23 24-7 7-8-12-21-2-11-14 4-9-16 6-16-3-12 24 2 1-6 6-6 7 0 6 6 11-6 12-23-6-2 0-8-9-17 12-8 18-24 6-2 4-10 8 3-7-21 31-10-2-7 4-8-11-19 8-3 7-21 18-7-2-6-9-5-2-11-7-4-2-11-43 11-1 9-6 4-8-6-5-19-8 4-14-3-9-5 6-11-19-11-7 6-7-2-10 3-22-14-7 7-10-11-29 6-5-10 15-12-5-4 3-5-3-6 3-6 9-2-4-13 5-15 7-2 0-14-7-4-18 6-14-2-9-7 2-6-7-9-20-2-11 8-6-3-1-10-9-7-13-24 6-17-5-22-16-12-7 8 2 7-8 5-11-9 3-12-8-3-3-22-5-6 5-13-5-18-15 3-14-16-4 5 2 7-17 6-14-17-14-5-16 4-5 7-9 0-15-18-10 1-13-15-11 2-5-7-8 4-4-9 13-6-7-7 2-4 11-4 12 5-6-16z");
+  function kosovo(g, w, f) {
+    g.save(); g.translate(w / 2 - 150, f.y - 28); g.scale(0.3, 0.082); g.fillStyle = "#D0A650"; g.fill(KOSOVO); g.restore();   // 300 x 82
+    for (let i = 0; i < 6; i++) { const q = i - 2.5; g.save(); g.translate(w / 2 + q * 89, f.y - 42 + q * q * 6.3); g.scale(1.2, 1); star(g, 0, 0, 13.5, "#fff"); g.restore(); }
+  }
   const F = {};
   const add = (k, de, en, bg, emb, opt) => { F[k] = Object.assign({ name: de, en, bg, emb: emb ? EMB[k] : null }, opt || {}); };
   // --- Balkans / South-East Europe ---
   add("AL", "Albanien", "Albania", S("#E41E20"), 1, { wide: 430 });   // eagle stretched across the whole bonnet on the car
-  add("XK", "Kosovo", "Kosovo", S("#244AA5"), 1);
+  add("XK", "Kosovo", "Kosovo", S("#244AA5"), 1, { car: kosovo });   // map and stars stretched across the whole bonnet on the car
   add("BA", "Bosnien und Herzegowina", "Bosnia and Herzegovina", (g, w, h) => { const X = (u) => u * w / 2; rect(g, "#002395", 0, 0, w, h); poly(g, "#FECB00", [[X(0.53), 0], [X(1.53), 0], [X(1.53), h]]);
     for (let i = 0; i < 9; i++) star(g, X(0.4 + i * 0.125), h * i * 0.125, h * 0.072, "#fff"); });
   add("MK", "Nordmazedonien", "North Macedonia", (g, w, h, f) => { rect(g, "#D20000", 0, 0, w, h); const { x, y, s } = f, Y = "#FFE600", a = w * 0.05, b = s * 0.1;
@@ -119,7 +125,8 @@
     const d = F[key]; if (!d) return; const e = d.emb;
     const f = focus ? { x: w / 2, y: focus.y, s: focus.s, car: true } : { x: w / 2, y: h / 2, s: h };
     g.save(); g.beginPath(); g.rect(0, 0, w, h); g.clip(); d.bg(g, w, h, f);
-    if (focus && d.wide && eagle) { const ew = Math.min(d.wide, w * 0.8), eh = focus.s * 1.02; g.imageSmoothingQuality = "high"; g.drawImage(eagle, w / 2 - ew / 2, focus.y - eh / 2, ew, eh); }
+    if (focus && d.car) d.car(g, w, f);
+    else if (focus && d.wide && eagle) { const ew = Math.min(d.wide, w * 0.8), eh = focus.s * 1.02; g.imageSmoothingQuality = "high"; g.drawImage(eagle, w / 2 - ew / 2, focus.y - eh / 2, ew, eh); }
     else if (e && sprite) {
       const eh = focus ? focus.s * (key === "BR" || key === "KR" ? 0.98 : 0.9) : h * e[6], ew = eh * e[2] / e[3], ex = w * e[4], ey = focus ? focus.y : h * e[5];
       if (focus && d.under) { const q = g.createRadialGradient(ex, ey, eh * 0.4, ex, ey, eh * 0.95), c = d.under; const n = parseInt(c.length === 4 ? c.slice(1).replace(/./g, "$&$&") : c.slice(1), 16), rgb = [n >> 16, (n >> 8) & 255, n & 255].join();

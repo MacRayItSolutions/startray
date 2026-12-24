@@ -108,7 +108,7 @@ h3{font-size:1.25rem;font-weight:640;font-stretch:108%}.ways ol,.reset ol{list-s
 .compat{padding-bottom:96px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}.compat p{margin-top:12px;color:var(--inkmut);max-width:44ch}
 .ink{background:var(--ink);color:#fff;width:auto;margin-top:22px}.scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.98rem}th{text-align:left;font-weight:600;color:var(--inkmut);font-size:.9rem;padding:0 12px 8px 0}td{padding:14px 12px 14px 0;border-top:1px solid #b3bac2;overflow-wrap:anywhere;vertical-align:top}
-footer{background:#000;color:var(--mut);padding:34px 0 46px;font-size:.93rem}footer .wrap{display:grid;gap:12px}footer strong{color:#fff}
+footer{background:#000;color:var(--mut);padding:34px 0 46px;font-size:.93rem}footer .wrap{display:grid;gap:12px}footer strong,.fcopy{color:#fff}
 .flinks{display:flex;gap:20px;flex-wrap:wrap}.flinks button{border:0;background:none;padding:4px 0;color:#fff;text-decoration:underline;text-underline-offset:4px}
 
 /* ---------- Dialogs ---------- */
