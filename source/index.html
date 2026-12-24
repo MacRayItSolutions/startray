@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>if (location.protocol === "file:") location.replace((/\/source\//.test(location.pathname) ? "../" : "") + "StartRay.html"); /* double-clicking only works with the single file */</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>StartRay: startup animation for your car</title>
+<meta name="description" content="Build your own startup animation for Audi cars with MIB2 High: pick paint, flag, plate and sequence, watch it, download it. Free and right in your browser.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="StartRay: startup animation for your car">
+<meta property="og:description" content="Pick paint, flag, plate and sequence, watch it, download it. Free and right in your browser.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=1.0">
+</head>
+<body>
+<a class="skip" href="#controls" data-i18n="skip"></a>
+<div class="studio" id="top">
+  <div class="stage" id="stage">
+    <header class="bar">
+      <a class="brand" href="#top" aria-label="StartRay">
+        <svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 3.5 14 7l-3 9.5H5.5L2 12z" fill="currentColor"/><path d="M32 3.5 20 7l3 9.5h5.5L32 12z" fill="currentColor"/></svg>
+        <span>StartRay</span></a>
+      <nav><a href="#donSection" class="navDon" data-don data-i18n="navDon"></a><a href="#install" data-i18n="navInstall"></a>
+        <span class="lang" role="group" aria-label="Language / Sprache"><button type="button" data-lang="de">DE</button><button type="button" data-lang="en">EN</button></span></nav>
+    </header>
+    <div class="headline"><h1 data-i18n="title"></h1><p data-i18n="subtitle"></p><p class="only" data-i18n="only"></p></div>
+    <div class="screen"><canvas id="preview" width="800" height="480" role="img"></canvas><button id="bigPlay" class="bigplay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg><span class="sr" data-i18n="play"></span></button></div>
+    <div class="transport">
+      <button id="play" class="round" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg><span class="sr" id="playLabel"></span></button>
+      <div class="track"><div class="now"><span id="nowName"></span><span id="nowTime"></span></div><input id="seek" type="range" min="0" max="1000" value="0" step="1"></div>
+      <button id="video" class="ghost" type="button" data-i18n="videoBtn"></button><button id="show" class="ghost" type="button" data-i18n="showBtn"></button>
+    </div>
+    <p id="stageMsg" class="stagemsg" aria-live="polite"></p>
+  </div>
+
+  <form class="panel" id="controls" onsubmit="return false">
+    <fieldset><legend data-i18n="gCar"></legend>
+      <div class="seg" role="radiogroup" data-i18n-aria="gCar"><label><input type="radio" name="model" value="a6" checked><span>A6 C7 Facelift</span></label><label><input type="radio" name="model" value="a7"><span>A7 Sportback</span></label></div>
+      <div class="seg lamps" role="radiogroup" data-i18n-aria="headlights"><label><input type="radio" name="headlights" value="led" checked><span data-i18n="hlLed"></span></label><label><input type="radio" name="headlights" value="matrix"><span>Matrix LED</span></label><label><input type="radio" name="headlights" value="xenon"><span data-i18n="hlXenon"></span></label><label id="hlOld"><input type="radio" name="headlights" value="led14"><span data-i18n="hlLed14"></span></label></div>
+      <p class="hint" id="lampHint" hidden></p>
+      <p class="lbl" id="badgeLbl" data-i18n="badge"></p>
+      <div class="seg" role="radiogroup" aria-labelledby="badgeLbl"><label><input type="radio" name="badge" value="none" checked><span data-i18n="badgeNone"></span></label><label><input type="radio" name="badge" value="sline"><span>S line</span></label><label><input type="radio" name="badge" value="quattro"><span>quattro</span></label><label><input type="radio" name="badge" value="own"><span data-i18n="badgeOwn"></span></label></div>
+      <div id="badgeBox" hidden><input id="badgeFile" type="file" accept="image/png,image/webp,image/svg+xml,image/jpeg" data-i18n-aria="badgeFile"><p class="hint" data-i18n="badgeHint"></p></div>
+    </fieldset>
+
+    <fieldset><legend data-i18n="color"></legend>
+      <div class="chips" id="paints"></div>
+    </fieldset>
+
+    <fieldset><legend data-i18n="flag"></legend>
+      <div class="seg" role="radiogroup" data-i18n-aria="flagArea"><label><input type="radio" name="flagArea" value="car" checked><span data-i18n="areaCar"></span></label><label><input type="radio" name="flagArea" value="hood"><span data-i18n="areaHood"></span></label></div>
+      <input id="flagSearch" type="search" autocomplete="off" data-i18n-ph="flagSearch" data-i18n-aria="flagSearch">
+      <div class="flags" id="flags" role="listbox" data-i18n-aria="flag"></div>
+      <div id="uploadBox" hidden><input id="flagFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" data-i18n-aria="flagUpload">
+        <div class="seg" role="radiogroup" data-i18n-aria="fitLabel"><label><input type="radio" name="fit" value="contain" checked><span data-i18n="fitContain"></span></label><label><input type="radio" name="fit" value="cover"><span data-i18n="fitCover"></span></label></div></div>
+    </fieldset>
+
+    <fieldset><legend data-i18n="sequence"></legend>
+      <div class="seqs" id="seqs"></div>
+      <div id="greetBox" class="two" hidden><div><label for="greet1" data-i18n="greet1"></label><input id="greet1" type="text" maxlength="28" value="Welcome"></div><div><label for="greet2" data-i18n="greet2"></label><input id="greet2" type="text" maxlength="18" value="MacRay"></div></div>
+      <label for="animStyle" data-i18n="animStyle"></label>
+      <select id="animStyle"><option value="flash" data-i18n="as_flash"></option><option value="high" data-i18n="as_high"></option><option value="drl" data-i18n="as_drl"></option><option value="warn" data-i18n="as_warn"></option><option value="left" data-i18n="as_left"></option><option value="right" data-i18n="as_right"></option></select>
+      <p class="hint" data-i18n="seqHint"></p>
+    </fieldset>
+
+    <fieldset><legend data-i18n="plate"></legend>
+      <div class="plate" id="plateBox"><input id="country" type="text" maxlength="3" value="A" autocomplete="off" data-i18n-aria="country"><input id="plateText" type="text" maxlength="12" value="MACRAY" autocomplete="off" data-i18n-aria="plate"></div>
+      <div class="checks"><label class="chk"><input id="plateOn" type="checkbox" checked><span data-i18n="plateOn"></span></label><label class="chk"><input id="euStars" type="checkbox" checked><span data-i18n="euStars"></span></label></div>
+    </fieldset>
+
+    <fieldset class="get" id="get"><legend data-i18n="getTitle"></legend>
+      <div class="warn"><strong data-i18n="warnTitle"></strong><p data-i18n="warnText"></p></div>
+      <label class="chk"><input id="accept" type="checkbox"><span data-i18n="accept"></span></label>
+      <div class="lbl" id="fwLbl" data-i18n="fwTitle"></div>
+      <div class="seg" role="radiogroup" aria-labelledby="fwLbl"><label><input type="radio" name="fw" value="ok" checked><span data-i18n="fwTested"></span></label><label><input type="radio" name="fw" value="other"><span data-i18n="fwOther"></span></label></div>
+      <div id="fwBox" hidden><p class="hint" data-i18n="fwAll"></p><label for="fwText" data-i18n="fwLabel"></label><input id="fwText" type="text" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="MHI2_ER_AU37x_K0000"><p class="hint" data-i18n="fwHint"></p>
+        <label class="chk"><input id="fwRisk" type="checkbox"><span data-i18n="fwRisk"></span></label></div>
+      <button id="autoZip" class="pri" type="button" data-i18n="autoBtn"></button><p class="hint" id="autoHint"></p>
+      <button id="zip" class="sec" type="button" data-i18n="zipBtn"></button><button id="toSd" class="sec" type="button" data-i18n="toSd"></button>
+      <div id="status" role="status" aria-live="polite"></div>
+    </fieldset>
+  </form>
+</div>
+
+<main class="workshop">
+  <section id="donSection" class="thanks" data-don>
+    <div class="wrap">
+      <canvas id="hupe" width="800" height="118" aria-hidden="true"></canvas>
+      <div class="donGrid"><div class="donSay"><h2 data-i18n="donTitle"></h2><p data-i18n="donText"></p></div><div id="donBox" class="donBox"></div></div>
+    </div>
+  </section>
+
+  <section id="install" class="wrap install">
+    <h2 data-i18n="installTitle"></h2>
+    <div class="ways"><div><h3 data-i18n="wayA"></h3><ol><li data-i18n="a1"></li><li data-i18n="a2"></li><li data-i18n="a3"></li><li data-i18n="a4"></li><li data-i18n="a5"></li><li data-i18n="a6"></li></ol></div>
+      <div><h3 data-i18n="wayB"></h3><ol><li data-i18n="inst1"></li><li data-i18n="inst2"></li><li data-i18n="inst3"></li><li data-i18n="inst4"></li></ol></div></div>
+    <div id="zurueck" class="reset"><div><h3 data-i18n="resetTitle"></h3><p data-i18n="resetText"></p><p class="small" data-i18n="resetNote"></p></div>
+      <div><ol><li data-i18n="r1"></li><li data-i18n="r2"></li><li data-i18n="r3"></li></ol><button id="resetBtn" class="ink" type="button" data-i18n="resetBtn"></button><p id="resetStatus" class="small" role="status" aria-live="polite"></p></div></div>
+  </section>
+
+  <section id="compatSection" class="wrap compat">
+    <div><h2 data-i18n="compatTitle"></h2><p data-i18n="compatText"></p><button id="openReport" class="ink" type="button" data-i18n="reportBtn"></button></div>
+    <div class="scroll"><table><thead><tr><th data-i18n="thModel"></th><th data-i18n="thUnit"></th><th>Firmware</th><th data-i18n="thStatus"></th></tr></thead><tbody id="compat"></tbody></table></div>
+  </section>
+</main>
+
+<footer><div class="wrap"><p><strong>MacRayItSolutions</strong> <span id="year"></span></p><p data-i18n="footNote"></p>
+  <p class="flinks"><button type="button" data-legal="imprint" data-i18n="imprint"></button><button type="button" data-legal="disclaimer" data-i18n="disclaimer"></button><button type="button" data-legal="privacy" data-i18n="privacy"></button><button type="button" data-legal="credits" data-i18n="credits"></button></p></div></footer>
+
+<dialog id="donate" data-don><canvas id="donCar" width="800" height="300" aria-hidden="true"></canvas><div class="dlgpad"><h2 data-i18n="donDlgTitle"></h2><p data-i18n="donDlgText"></p><div id="donDlgBox" class="donBox"></div><button id="donNo" class="sec" type="button" data-i18n="donNo"></button></div></dialog>
+
+<dialog id="report"><form id="repForm" class="dlgpad"><h2 data-i18n="repTitle"></h2><p class="hint" data-i18n="repText"></p>
+  <label for="rModel" data-i18n="rModel"></label><input id="rModel" type="text" maxlength="80" required placeholder="Audi A6 C7">
+  <div class="two"><div><label for="rYear" data-i18n="rYear"></label><input id="rYear" type="text" maxlength="10" inputmode="numeric" placeholder="2017"></div><div><label for="rFw" data-i18n="rFw"></label><input id="rFw" type="text" maxlength="60" required placeholder="MHI2_ER_AU57x_K3663"></div></div>
+  <label for="rResult" data-i18n="rResult"></label><select id="rResult"><option value="ok" data-i18n="resOk"></option><option value="partial" data-i18n="resPartial"></option><option value="fail" data-i18n="resFail"></option></select>
+  <label for="rComment" data-i18n="rComment"></label><textarea id="rComment" rows="3" maxlength="500"></textarea>
+  <div id="rEmailBox"><label for="rEmail" data-i18n="rEmail"></label><input id="rEmail" type="email" maxlength="120"></div>
+  <input class="hp" id="rWeb" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p class="hint" id="rPrivacy"></p><div id="repStatus" role="status" aria-live="polite"></div>
+  <div class="two"><button class="pri" type="submit" data-i18n="send"></button><button id="repClose" class="sec" type="button" data-i18n="cancel"></button></div></form></dialog>
+
+<dialog id="legal"><div class="dlgpad"><div class="legal" id="legalBody"></div><button id="legalClose" class="sec" type="button" data-i18n="close"></button></div></dialog>
+
+<script src="config.js?v=1.0"></script><script src="i18n.js?v=1.0"></script><script src="zip.js?v=1.0"></script><script src="canim.js?v=1.0"></script><script src="anims.js?v=1.0"></script><script src="flags.js?v=1.0"></script><script src="installer_data.js?v=1.0"></script><script src="macray_browser.js?v=1.0"></script><script src="app.js?v=1.0"></script>
+</body>
+</html>
