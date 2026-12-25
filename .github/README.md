@@ -30,11 +30,14 @@ It runs in your browser, with no installation and no internet connection. Your i
 
 | Car | Version | Status |
 | --- | --- | --- |
-| Audi A6 C7 facelift, MIB2 High (800 × 480) | `MHI2_ER_AU57x_K3663` | Tested, "Classic" sequence |
+| Audi A6 C7 facelift, MIB2 High (800 × 480) | `MHI2_ER_AU57x_K3663` | Tested: "Classic", "Out of the dark", "Rings show", "Neon outlines" |
+| Audi A7 Sportback facelift, MIB2 High (800 × 480) | `MHI2_ER_AU57x_K3663` | Same MMI software as the A6, **not tested in an A7 yet** |
 | Audi A6 and A7 with MIB2 High | all 30 known versions, see below | **Not tested** |
 | Other Audi cars with MIB2 High | enter it yourself, starts with `MHI2_`, then `_AU…` | **Not tested** |
 
 Choose "Other, untested" when downloading and the SD package runs on all known versions for A6 and A7. If it does not know the version in the car, it stops without changing the startup animation. The images are made for 800 × 480 screens. MIB2 Standard and MHI2Q are different systems and do not work.
+
+The A7 images have already run on the real screen, in an A6. **A7 drivers wanted:** [tell me here](https://github.com/MacRayItSolutions/startray/issues/new) if it works in yours.
 
 **Installing this modifies the software of your infotainment system.** The MMI may show errors or no longer start afterwards. Back up your original data first. Use at your own risk.
 

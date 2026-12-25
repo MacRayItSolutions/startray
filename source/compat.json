@@ -1,3 +1,4 @@
 [
-  {"model": "Audi A6 C7 (4G) Facelift", "unit": "MIB2 High", "firmware": "MHI2_ER_AU57x_K3663", "status": "ok", "by": "macrayitsolutions"}
+  {"model": "Audi A6 C7 (4G) Facelift", "unit": "MIB2 High", "firmware": "MHI2_ER_AU57x_K3663", "status": "ok", "by": "macrayitsolutions"},
+  {"model": "Audi A7 Sportback (4G) Facelift", "unit": "MIB2 High", "firmware": "MHI2_ER_AU57x_K3663", "status": "new"}
 ]
