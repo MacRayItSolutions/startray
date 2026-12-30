@@ -1569,7 +1569,7 @@ window.LEGAL.en.credits = () => `<h2>Licences</h2><p><b>MIB2 Toolbox</b>: The SD
 </script><script>// app.js - StartRay: compose the car, preview, export, controls
 (function () {
   "use strict";
-  const W = 800, H = 480, VER = "1.0";
+  const W = 800, H = 480, VER = "1.1";
   // Both cars use the same framing: same centre, same height of the rings, same plate, same floor.
   const PLATE = { x: 316, y: 296, w: 168, h: 38 }, BODY = { x0: 44, y0: 84, x1: 755, y1: 416 };
   const MODELS = {
@@ -1969,7 +1969,7 @@ window.LEGAL.en.credits = () => `<h2>Licences</h2><p><b>MIB2 Toolbox</b>: The SD
   // ---------- Start ----------
   async function init() {
     try { lang = localStorage.getItem("anim_lang"); } catch (e) {} if (!window.I18N[lang]) lang = (navigator.language || "de").startsWith("de") ? "de" : "en";
-    $("year").textContent = "© " + new Date().getFullYear();
+    $("year").textContent = "StartRay " + VER + ", © " + new Date().getFullYear();
     // dialogs first: imprint and report also work if an image is missing
     $("donNo").onclick = () => $("donate").close(); $("resetBtn").onclick = saveReset; document.querySelectorAll("input[name=fw]").forEach((r) => r.addEventListener("change", fwUi)); $("fwText").oninput = fwUi; $("openReport").onclick = () => { if (!$("rFw").value && fwOther() && fwGood()) $("rFw").value = fwText(); $("repStatus").textContent = ""; $("report").showModal(); }; $("repClose").onclick = () => $("report").close(); $("repForm").onsubmit = sendReport;
     document.querySelectorAll("[data-legal]").forEach((b) => (b.onclick = () => { $("legalBody").innerHTML = window.LEGAL[lang][b.dataset.legal](cfg); $("legal").showModal(); })); $("legalClose").onclick = () => $("legal").close();

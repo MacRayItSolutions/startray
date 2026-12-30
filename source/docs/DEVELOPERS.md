@@ -19,7 +19,7 @@ The list of tested cars is in `compat.json`, the links are in `config.js`.
 | `canim.js` | Writes the `splash.canim` file |
 | `macray_browser.js`, `installer_data.js` | Build the SD package |
 | `i18n.js` | Texts and legal texts in English and German |
-| `assets/a6`, `assets/a7` | Car image, paint gloss, masks, headlight glow maps, roof for the night drive, rings |
+| `assets/a6`, `assets/a7` | Car image, paint gloss, masks, headlight glow maps, roof for the night drive, rings, grilles, ACC sensors, bucket seats |
 | `assets/a6f`, `assets/a6m`, `assets/a6x` | Car image and glow map of the A6 with LED, Matrix LED and xenon (from 2014) |
 | `assets/a7m` | Car image and glow map of the A7 with Matrix LED |
 | `assets/a7x` | Body of the A7 with xenon headlights (until 2014) |

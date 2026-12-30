@@ -8,6 +8,15 @@
 
 ![StartRay](../source/docs/screenshot.jpg)
 
+## New in version 1.1
+
+- Four radiator grilles: chrome bars, S-style aluminium, honeycomb or black bars
+- Audi rings in black
+- ACC sensors
+- Bucket seats with diamond stitching
+
+The new parts have not been tested on a real MMI yet. Already using StartRay? Download it again to get them. [All changes](../source/docs/CHANGELOG.md)
+
 ## Get started
 
 1. **[Download StartRay](https://github.com/MacRayItSolutions/startray/archive/refs/heads/main.zip)** (ZIP, about 8 MB)

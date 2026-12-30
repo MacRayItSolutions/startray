@@ -8,6 +8,15 @@
 
 ![StartRay](screenshot-de.jpg)
 
+## Neu in Version 1.1
+
+- Vier Kühlergrille: Chromstreben, S-Grill in Alu, Wabengrill oder schwarze Streben
+- Audi-Ringe in Schwarz
+- ACC-Sensoren
+- Schalensitze mit Rautensteppung
+
+Die neuen Teile sind noch nicht im echten MMI getestet. Du hast StartRay schon? Dann lade es neu herunter. [Alle Änderungen](CHANGELOG.md)
+
 ## So startest du StartRay
 
 1. **[StartRay herunterladen](https://github.com/MacRayItSolutions/startray/archive/refs/heads/main.zip)** (ZIP, etwa 8 MB)
