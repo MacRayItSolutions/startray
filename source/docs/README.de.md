@@ -23,6 +23,8 @@ Die Datei läuft im Browser, ohne Installation und ohne Internet. Deine Bilder u
 - 74 Flaggen, auf dem ganzen Auto oder nur auf der Haube, dazu eigene Bilder
 - 10 Animationen und 6 Lichteffekte
 - Emblem links am Kühlergrill: quattro oder ein eigenes Bild
+- Vier Kühlergrille: Chromstreben, S-Grill in Alu, Wabengrill oder schwarze Streben
+- Audi-Ringe in Chrom oder Schwarz, ACC-Sensoren, Schalensitze mit Rautensteppung
 - Eigenes Kennzeichen und eigener Begrüßungstext
 - Export als Animationsdatei, als SD-Paket oder als Hochformat-Video für TikTok, Reels und Shorts
 - Läuft komplett im Browser, Bilder und Eingaben verlassen das Gerät nicht

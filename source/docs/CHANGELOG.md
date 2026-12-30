@@ -9,3 +9,4 @@ First public version.
 - SD package for all 30 known versions of A6 and A7 with MIB2 High, only `MHI2_ER_AU57x_K3663` is tested
 - Reset package to go back to the original
 - Save a portrait video
+- Four radiator grilles, black Audi rings, ACC sensors and bucket seats

@@ -23,6 +23,8 @@ It runs in your browser, with no installation and no internet connection. Your i
 - 74 flags, on the whole car or just the bonnet, plus your own images
 - 10 animations and 6 light effects
 - Badge on the left of the grille: quattro or your own image
+- Four radiator grilles: chrome bars, S-style aluminium, honeycomb or black bars
+- Audi rings in chrome or black, ACC sensors, bucket seats with diamond stitching
 - Your own plate and welcome text
 - Export as an animation file, as an SD package or as a portrait video for TikTok, Reels and Shorts
 

@@ -228,21 +228,21 @@
   // ---------- Rings ----------
   const RR = RING_W * 20.5 / 119, RD = (RING_W - 2 * RR) / 3, RT = RR * 0.17;   // outer radius, spacing, thickness
   const RX = [-1.5, -0.5, 0.5, 1.5].map((n) => 400 + n * RD);
-  function chromeRing(g, x, y) {
+  function chromeRing(g, x, y, dark) {   // dark: gloss black, only the edges catch the light
     const band = (r0, r1, stops, rot) => {
-      const q = g.createConicGradient(rot, x, y); stops.forEach(([p, v]) => q.addColorStop(p, `rgb(${v},${Math.min(255, v + 3)},${Math.min(255, v + 8)})`));
+      const q = g.createConicGradient(rot, x, y); stops.forEach(([p, c]) => { const v = dark ? Math.round(12 + 34 * (c / 255) ** 2 + 96 * (c / 255) ** 8) : c; q.addColorStop(p, `rgb(${v},${Math.min(255, v + 3)},${Math.min(255, v + 8)})`); });
       g.fillStyle = q; g.beginPath(); g.arc(x, y, r1, 0, 2 * Math.PI); g.closePath(); g.moveTo(x + r0, y); g.arc(x, y, r0, 0, 2 * Math.PI); g.closePath(); g.fill("evenodd");
     };
     const R = RR, T = RT, up = -Math.PI / 2;
     band(R - T, R, [[0, 150], [0.1, 96], [0.22, 44], [0.36, 70], [0.5, 34], [0.64, 70], [0.78, 44], [0.9, 96], [1, 150]], up);                       // body
     band(R - T * 0.92, R - T * 0.1, [[0, 252], [0.08, 224], [0.17, 128], [0.25, 88], [0.31, 176], [0.42, 92], [0.5, 156], [0.58, 92], [0.69, 176], [0.75, 88], [0.83, 128], [0.92, 224], [1, 252]], up);
     band(R - T * 0.68, R - T * 0.36, [[0, 255], [0.13, 250], [0.22, 186], [0.27, 140], [0.33, 232], [0.44, 170], [0.5, 226], [0.56, 170], [0.67, 232], [0.73, 140], [0.78, 186], [0.87, 250], [1, 255]], up);  // ridge
-    g.lineWidth = 1; g.strokeStyle = "rgba(255,255,255,.55)"; g.beginPath(); g.arc(x, y, R - 1, up - 1.1, up + 1.1); g.stroke();
+    g.lineWidth = 1; g.strokeStyle = `rgba(255,255,255,${dark ? 0.42 : 0.55})`; g.beginPath(); g.arc(x, y, R - 1, up - 1.1, up + 1.1); g.stroke();
     g.beginPath(); g.arc(x, y, R - T + 1, Math.PI / 2 - 1, Math.PI / 2 + 1); g.stroke();
   }
-  function ringPair(idx) {
+  function ringPair(idx, dark) {
     return cv(W, H, (g) => {
-      const body = cv(W, H, (b) => idx.forEach((i) => chromeRing(b, RX[i], 240)));
+      const body = cv(W, H, (b) => idx.forEach((i) => chromeRing(b, RX[i], 240, dark)));
       blurred(g, body, 16, 0.4); g.drawImage(body, 0, 0);
     });
   }
@@ -355,7 +355,7 @@
   function buildLayers(name, ctx) {
     switch (name) {
       case "drive": { const sky = nightBg(); sky.hd = enlarge(sky, W, H); return [sky, over(roadLights(), roadLines()), riding(ctx), headBloom(ctx), floating(ctx), ctx.lights]; }
-      case "rings": return [black(), centered(ctx, ctx.car, true), ringPair([0, 3]), ringPair([1, 2]), ringShine(), centered(ctx, ctx.lights)];
+      case "rings": return [black(), centered(ctx, ctx.car, true), ringPair([0, 3], ctx.ringsBlack), ringPair([1, 2], ctx.ringsBlack), ringShine(), centered(ctx, ctx.lights)];
       case "night": return [black(), ctx.car, sideLit(ctx, false), ctx.lights, headsOnly(ctx), sideLit(ctx, true)];
       case "flag": { const c = ctx.cloth(); return [black(), ctx.car, cloth(c, 0), ctx.lights, cloth(c, 1.9), burst([255, 246, 230])]; }
       case "neon": { const l = contours(ctx.outline(), ctx.accent, ctx.model), k = halo(l), all = over(k, l); return [black(), ctx.car, radialMask(all, 150, 260), ctx.lights, radialMask(all, 150, 260, true), k]; }

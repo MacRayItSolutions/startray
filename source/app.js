@@ -19,7 +19,8 @@
   const PAINTS = [["#7b7f84", "Betongrau", "Concrete grey"], ["#b4b8bd", "Silber", "Silver"], ["#eceeef", "Weiß", "White"], ["#3a3e44", "Anthrazit", "Anthracite"], ["#0e0f11", "Schwarz", "Black"], ["#c4121c", "Rot", "Red"], ["#5b0d1a", "Bordeaux", "Burgundy"],
     ["#e4570c", "Orange", "Orange"], ["#efb700", "Gelb", "Yellow"], ["#1c5a3b", "Grün", "Green"], ["#0f8f8c", "Türkis", "Teal"], ["#164bb8", "Blau", "Blue"], ["#5a2c9c", "Violett", "Purple"]];
   const cfg = window.SHOP_CONFIG || {}, U = Anims.util, $ = (id) => document.getElementById(id), rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const S = { model: "a6", headlights: "led", color: "#164bb8", flag: "none", flagArea: "car", fit: "contain", sequence: "classic", badge: "none" };
+  const S = { model: "a6", headlights: "led", color: "#164bb8", flag: "none", flagArea: "car", fit: "contain", sequence: "classic", badge: "none", ringLook: "chrome", acc: "off", seats: "standard", grille: "auto" };
+  const GRILLE = { a6: "rs", a7: "chrome" }, grille = () => (S.grille === "auto" ? GRILLE[S.model] : S.grille);   // the grille that is already part of the car picture; the others lie on top of it
   // Badge on the grille, always on the left and only one: top left corner of the prepared images; a custom image is placed around the same point.
   const BADGE = { sline: [262, 249], quattro: [260, 255], own: { x: 289.5, y: 263.4, w: 52, h: 12 } }, badgeImg = {};
   const BADGES = (cfg.BADGES || ["quattro"]).filter((k) => Array.isArray(BADGE[k]));   // config.js decides which badges are available
@@ -31,14 +32,18 @@
   const src = (p) => (window.STARTRAY_ASSETS && window.STARTRAY_ASSETS[p]) || p + "?v=" + VER;
   function loadImg(url) { return new Promise((ok, err) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => err(new Error("Bild fehlt: " + url)); i.src = url; }); }
   function pixels(img) { const c = U.cv(W, H, (g) => g.drawImage(img, 0, 0)); return c.getContext("2d").getImageData(0, 0, W, H).data; }
+  function glossBlack(img) {   // chrome rings become gloss black: dark body, only the brightest edges keep a thin reflection
+    return U.cv(W, H, (g) => { g.drawImage(img, 0, 0); const im = g.getImageData(0, 0, W, H), p = im.data; for (let i = 0; i < p.length; i += 4) if (p[i + 3]) { const v = Math.max(p[i], p[i + 1], p[i + 2]) / 255, q = 46 * v + 62 * v * v * v; p[i] = q; p[i + 1] = q * 1.02; p[i + 2] = q * 1.06; } g.putImageData(im, 0, 0); });
+  }
+  const black = () => S.ringLook === "black";
   const FILES = {}, CACHE = {};   // Images and prepared image sets per car and headlight
   const file = (p) => FILES[p] || (FILES[p] = loadImg(src(p)).catch((e) => { delete FILES[p]; throw e; }));
   const xen = () => S.headlights === "xenon", look = () => Object.assign({}, MODELS[S.model], MODELS[S.model][S.headlights]), key = () => S.model + "-" + S.headlights;
   async function loadModel(m) {
     if (m) S.model = m; const k = key(), M = MODELS[S.model], own = look();
     if (!CACHE[k]) {
-      const names = ["base", "shade", "paint_mask", "hood_mask"], imgs = await Promise.all(names.map((n, i) => (i && own.body || own.dir) + n + ".png").concat(M.dir + "rings.png", M.dir + "bare.png", M.dir + "roof.png", own.dir + "glow.png").map(file)), o = {};
-      names.forEach((n, i) => (o[n] = pixels(imgs[i]))); o.ringsImg = imgs[4]; o.bareImg = imgs[5]; o.roof = pixels(imgs[6]); o.glow = pixels(imgs[7]); o.turn = o.glow.some((v, i) => i % 4 === 2 && v > 60); CACHE[k] = o;
+      const names = ["base", "shade", "paint_mask", "hood_mask"], imgs = await Promise.all(names.map((n, i) => (i && own.body || own.dir) + n + ".png").concat(M.dir + "rings.png", M.dir + "bare.png", M.dir + "roof.png", own.dir + "glow.png", M.dir + "seats.png", M.dir + "acc.png", ...["chrome", "s", "rs", "black"].filter((g) => g !== GRILLE[S.model]).map((g) => M.dir + "grille_" + g + ".png")).map(file)), o = {};
+      names.forEach((n, i) => (o[n] = pixels(imgs[i]))); o.ringsImg = imgs[4]; o.bareImg = imgs[5]; o.roof = pixels(imgs[6]); o.glow = pixels(imgs[7]); o.seats = imgs[8]; o.acc = imgs[9]; o.grille = {}; ["chrome", "s", "rs", "black"].filter((g) => g !== GRILLE[S.model]).forEach((g, i) => (o.grille[g] = imgs[10 + i])); o.ringsBlack = glossBlack(imgs[4]); o.turn = o.glow.some((v, i) => i % 4 === 2 && v > 60); CACHE[k] = o;
     }
     A = CACHE[key()] || A;
   }
@@ -46,6 +51,7 @@
   function lampChoice() {   // Only the A6 has the LED from before 2014; match buttons and hint to the selection
     const M = MODELS[S.model]; if (S.headlights === "led14" && !M.led14) S.headlights = "led";
     $("hlOld").hidden = !M.led14; const k = S.model === "a7" && xen() ? "xenonHint" : S.headlights === "led14" ? "led14Hint" : ""; $("lampHint").hidden = !k; $("lampHint").textContent = k && t(k);
+    document.querySelector(`input[name=grille][value=${grille()}]`).checked = true;
     ["model", "headlights"].forEach((n) => (document.querySelector(`input[name=${n}][value=${S[n]}]`).checked = true));
   }
 
@@ -103,7 +109,12 @@
         out[i] = r * top; out[i + 1] = g * top; out[i + 2] = c * top; out[i + 3] = 255;
       }
     }
-    return U.cv(W, H, (g) => { g.putImageData(new ImageData(out, W, H), 0, 0); drawBadge(g); if ($("plateOn").checked) g.drawImage(U.shrink(drawPlate(), PLATE.w, PLATE.h), PLATE.x, PLATE.y); });
+    return U.cv(W, H, (g) => { g.putImageData(new ImageData(out, W, H), 0, 0);
+      if (S.seats === "sport") { if (o.full) g.drawImage(A.seats, 0, -64); else g.drawImage(U.cv(W, 88, (q) => { q.drawImage(A.seats, 0, -64); q.globalCompositeOperation = "source-atop"; for (let y = 0; y < 34; y++) { const f = y / 34; q.fillStyle = `rgba(0,0,0,${1 - f * f * (3 - 2 * f)})`; q.fillRect(0, y, W, 1); } }), 0, 0); }
+      if (A.grille[grille()]) { g.drawImage(A.grille[grille()], 0, 0); g.drawImage(A.ringsImg, 0, 0); }
+      if (S.acc === "on") g.drawImage(A.acc, 0, 0);
+      if (black() && !o.plain) { g.drawImage(A.ringsBlack, 0, 0); g.drawImage(A.ringsBlack, 0, 0); }   // twice, so that no chrome shines through at the soft edges; the neon outlines keep the chrome rings, otherwise they would vanish
+      drawBadge(g); if ($("plateOn").checked) g.drawImage(U.shrink(drawPlate(), PLATE.w, PLATE.h), PLATE.x, PLATE.y); });
   }
   function composeRoof() {   // roof.png: red = share of paint, green = gloss or brightness, blue = opacity. Roof for the night drive in the body colour; a flag on the bonnet only does not colour it
     const h = 66, p = rgb(S.color), fl = S.flagArea === "car" ? flagLayer() : null, r = A.roof;
@@ -113,7 +124,7 @@
         if (fl) { const j = Math.max(0, Math.min(fl.w - 1, x - fl.x0)) * 4, a = fl.d[j + 3] / 255; c = p.map((q, k) => q + (fl.d[j + k] - q) * a); }
         for (let k = 0; k < 3; k++) o[i + k] = v * (1 - m) + (c[k] * l * (1 - w) + 255 * w) * m; o[i + 3] = r[i + 2];
       }
-      g.putImageData(im, 0, 0); });
+      g.putImageData(im, 0, 0); if (S.seats === "sport") g.drawImage(A.seats, 0, 0); });
   }
 
   function drawBadge(g) {
@@ -192,8 +203,8 @@
   function buildLayers() {
     if (layers && !dirty) return layers; const M = MODELS[S.model]; let car = getHero();
     // "Classic" puts the emblem on its own layer above the car. Without the emblem in the grille below, zooming shows no double logo.
-    if (S.sequence === "classic") { const full = car; car = U.cv(W, H, (g) => { g.drawImage(full, 0, 0); g.drawImage(A.bareImg, 0, 0); }); }
-    layers = Anims.buildLayers(S.sequence, { car, lights: lights($("animStyle").value), signature: () => emit({ main: false, col: LED, hot: 1, sides: [1, 1] }), lamp: lampOnly, source: spot(1), roof: composeRoof, glitch: () => glitch(car), rings: U.cv(W, H, (g) => g.drawImage(A.ringsImg, 0, 0)), model: S.model, ringY: M.ringY, xenon: xen(),
+    if (S.sequence === "classic") { const full = car; car = U.cv(W, H, (g) => { g.drawImage(full, 0, 0); const own = A.grille[grille()]; if (own) g.drawImage(own, 332, 212, 136, 56, 332, 212, 136, 56); else g.drawImage(A.bareImg, 0, 0); }); }
+    layers = Anims.buildLayers(S.sequence, { car, lights: lights($("animStyle").value), signature: () => emit({ main: false, col: LED, hot: 1, sides: [1, 1] }), lamp: lampOnly, source: spot(1), roof: composeRoof, glitch: () => glitch(car), rings: U.cv(W, H, (g) => g.drawImage(black() ? A.ringsBlack : A.ringsImg, 0, 0)), ringsBlack: black(), model: S.model, ringY: M.ringY, xenon: xen(),
       cloth, carFull: () => composeCar({ full: true }), outline: () => composeCar({ plain: true, color: "#8d9298" }), accent: accent(), greeting: [$("greet1").value.trim(), $("greet2").value.trim()], font: "Saira, system-ui, sans-serif" });
     dirty = false; return layers;
   }
@@ -397,7 +408,7 @@
     document.querySelectorAll("dialog").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));
     document.querySelectorAll("[data-lang]").forEach((b) => (b.onclick = () => { lang = b.dataset.lang; try { localStorage.setItem("anim_lang", lang); } catch (e) {} applyLang(); }));
     // after a reload the browser restores old inputs: match selection and image
-    document.querySelectorAll(".panel input[type=radio]").forEach((r) => { if (r.checked && r.name in S) S[r.name] = r.value; });
+    document.querySelectorAll(".panel input[type=radio]").forEach((r) => { if (r.checked && r.name in S && r.name !== "grille") S[r.name] = r.value; });
     if (S.badge === "own") { S.badge = "none"; document.querySelector("input[name=badge][value=none]").checked = true; }   // the custom image is gone after a reload
     await Promise.all(BADGES.map(async (k) => { badgeImg[k] = await loadImg(src("assets/badge_" + k + ".png")).catch(() => null); }));
     Flags.setSprite(...(await Promise.all(["assets/emblems.webp", "assets/eagle_wide.webp"].map((f) => loadImg(src(f)).catch(() => null))))); applyLang(); loadCompat(); tintPage(); plateLook();
@@ -407,7 +418,7 @@
       const n = r.name, was = { model: S.model, headlights: S.headlights }; S[n] = r.value;
       if (n === "model" || n === "headlights") { lampChoice(); try { await loadModel(); $("stageMsg").textContent = ""; } catch (e) { Object.assign(S, was); lampChoice(); $("stageMsg").textContent = t("modelErr"); return; } }
       if (n === "badge") { $("badgeBox").hidden = r.value !== "own"; if (r.value === "own" && !ownBadge) $("badgeFile").click(); }
-      changed(n === "headlights" ? "light" : n === "badge" ? "text" : "");
+      changed(n === "headlights" ? "light" : ["badge", "ringLook", "acc", "seats", "grille"].includes(n) ? "text" : "");
     }));
     ["country", "plateText"].forEach((id) => ($(id).oninput = () => { plateLook(); if (id === "country") { const c = $("country").value.trim().toUpperCase(); $("euStars").checked = EU.includes(c); } changed("text"); })); ["plateOn", "euStars"].forEach((id) => ($(id).onchange = () => changed("text")));
     ["greet1", "greet2"].forEach((id) => ($(id).onchange = () => { dirty = true; play(0); })); $("animStyle").onchange = () => { dirty = true; changed("light"); };
